@@ -1,14 +1,17 @@
 import * as vscode from "vscode"
 import presets from "./presets"
+import { ConfigurationManager } from "./ConfigurationManager"
 
 class SpaceCamel {
 	context: vscode.ExtensionContext
+	configurationManager: ConfigurationManager
 	spaceDecorationType: vscode.TextEditorDecorationType
 	/** I am managed by {@link triggerUpdateDecorations} to debounce updates when the user is typing in the editor. */
 	refreshDelayTimeout: any
 	activeEditor: vscode.TextEditor | undefined
 	/**/
 	constructor(context: vscode.ExtensionContext) {
+		this.configurationManager = new ConfigurationManager(context)
 		this.context = context
 		this.spaceDecorationType = this.updateTextEditorDecorationType(vscode.workspace.getConfiguration("spaceCamel").get("separator") ?? " ")
 		this.refreshDelayTimeout = undefined
@@ -29,14 +32,15 @@ class SpaceCamel {
 			null,
 			context.subscriptions
 		)
-		vscode.workspace.onDidChangeConfiguration(
-			(event) => {
-				this.updateTextEditorDecorationType(vscode.workspace.getConfiguration("spaceCamel").get("separator") ?? " ")
-				if (this.activeEditor) this.triggerUpdateDecorations()
-			},
-			null,
-			context.subscriptions
-		)
+		this.configurationManager.configurations.get("")
+		// vscode.workspace.onDidChangeConfiguration(
+		// 	(event) => {
+		// 		this.updateTextEditorDecorationType(vscode.workspace.getConfiguration("spaceCamel").get("separator") ?? " ")
+		// 		if (this.activeEditor) this.triggerUpdateDecorations()
+		// 	},
+		// 	null,
+		// 	context.subscriptions
+		// )
 	}
 	/** @todo Yet to be documented. */
 	updateTextEditorDecorationType(separator: string) {

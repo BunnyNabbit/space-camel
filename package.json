@@ -23,6 +23,15 @@
     "configuration": {
       "title": "space Camel",
       "properties": {
+        "spaceCamel.preset": {
+          "type": "string",
+          "default": "default",
+          "enum": [
+            "default",
+            "naive"
+          ],
+          "description": "The regular expression to use."
+        },
         "spaceCamel.separator": {
           "type": "string",
           "default": " ",
