@@ -47,7 +47,7 @@ suite("regex for matching", () => {
 		assert.equal(decorate("#aBc"), "#aBc")
 	})
 
-	test("should skip number only prefix like 1080P or 4K", () => {
+	test("should skip number only prefix: 1080P or 4K", () => {
 		assert.equal(decorate("1080P"), "1080P")
 		assert.equal(decorate("4K"), "4K")
 	})
