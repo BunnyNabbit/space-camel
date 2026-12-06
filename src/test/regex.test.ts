@@ -37,12 +37,17 @@ suite("regex for matching", () => {
 		assert.equal(decorate("\\u200A"), "\\u200A")
 	})
 
+	test("should skip hex prefix: 0x200A", () => {
+		assert.equal(decorate("x200A"), "x200~A")
+		assert.equal(decorate("0x200A"), "0x200A")
+	})
+
 	test("should skip color hash prefix: #aBc", () => {
 		assert.equal(decorate("aBc"), "a~Bc")
 		assert.equal(decorate("#aBc"), "#aBc")
 	})
 
-	test("should skip 1080P or 4K", () => {
+	test("should skip number only prefix like 1080P or 4K", () => {
 		assert.equal(decorate("1080P"), "1080P")
 		assert.equal(decorate("4K"), "4K")
 	})
@@ -50,5 +55,10 @@ suite("regex for matching", () => {
 	test("should skip base64 data url", () => {
 		assert.equal(decorate("aBc"), "a~Bc")
 		assert.equal(decorate("data:image/gif;base64,aBc"), "data:image/gif;base64,aBc")
+	})
+
+	test("should skip sha hash prefix", () => {
+		const ahash = 'sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg=='
+		assert.equal(decorate(ahash), ahash)
 	})
 })
