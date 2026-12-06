@@ -9,6 +9,7 @@ const lowerIdentifier = raw`[${lower}\d]`
 const base64AllowedChar = raw`[a-zA-Z0-9+\/=]`
 
 const skipUnicodePrefix = raw`(?<!\\u${identifier}*)`
+const skipHexPrefix = raw`(?<!0x${identifier}*)` // 0x200A
 const skipColorHashPrefix = raw`(?<!#${identifier}*)`
 const skipNumberOnlyPrefix = raw`(?<!\b\d+)`
 const skipBase64Prefix = raw`(?<!data:${letter}+\/${letter}+;base64,${base64AllowedChar}+)` // data:image/gif;base64,
@@ -23,4 +24,4 @@ const suffixGuard = raw`(?=${identifier}*\b)`
  * 1. Lower[U]pper
  * 2. [U][U]per
  */
-export const regularExpression = new RegExp(raw`${skipUnicodePrefix}${skipColorHashPrefix}${skipNumberOnlyPrefix}${skipBase64Prefix}(?:${lU}|${UUl})${suffixGuard}`, "gv")
+export const regularExpression = new RegExp(raw`${skipUnicodePrefix}${skipHexPrefix}${skipColorHashPrefix}${skipNumberOnlyPrefix}${skipBase64Prefix}(?:${lU}|${UUl})${suffixGuard}`, "gv")
