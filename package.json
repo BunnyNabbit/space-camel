@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BunnyNabbit/space-camel.git"
+    "url": "git+https://codeberg.org/BunnyNabbit/space-camel.git"
   },
   "license": "MIT",
   "categories": [
