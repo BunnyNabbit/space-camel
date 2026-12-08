@@ -50,6 +50,9 @@ suite("regex for matching", () => {
 	test("should skip base64 data url", () => {
 		assert.equal(decorate("aBc"), "a~Bc")
 		assert.equal(decorate("data:image/gif;base64,aBc"), "data:image/gif;base64,aBc")
+		assert.equal(decorate("data:image/svg+xml;base64,aBc"), "data:image/svg+xml;base64,aBc")
+		assert.equal(decorate("data:video/mp4;base64,aBc"), "data:video/mp4;base64,aBc")
+		assert.equal(decorate("data:application/vnd.ms-excel;base64,aBc"), "data:application/vnd.ms-excel;base64,aBc")
 	})
 
 	test("should skip sha hash prefix", () => {
