@@ -56,7 +56,7 @@ suite("regex for matching", () => {
 	})
 
 	test("should skip sha hash prefix", () => {
-		const ahash = 'sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg=='
+		const ahash = "sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg=="
 		assert.equal(decorate(ahash), ahash)
 	})
 })
