@@ -31,7 +31,7 @@
         "spaceCamel.separator": {
           "type": "string",
           "default": " ",
-          "description": "The string to use for separating words."
+          "description": "%space-camel.separator.description%"
         }
       }
     }
