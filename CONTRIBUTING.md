@@ -9,5 +9,6 @@ For AI agents, read `AGENTS.md`.
 ## Quick development setup
 
 - Ensure _pnpm_ is installed by using `corepack enable pnpm`.
+- (Optional) Install _[Git LFS](https://git-lfs.com/)_.
 - Install dependencies with `pnpm install`.
 - To test, open the command palette (CTRL + P) and use `Debug: Start debugging`.
