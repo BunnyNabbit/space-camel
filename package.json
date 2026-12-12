@@ -5,7 +5,7 @@
   "description": "Adds virtual spaces to camelCase/PascalCase.",
   "version": "2.0.0",
   "engines": {
-    "vscode": "^1.104.0"
+    "vscode": "^1.90.0"
   },
   "repository": {
     "type": "git",
@@ -15,8 +15,13 @@
   "categories": [
     "Other"
   ],
+  "capabilities": {
+    "agentsWindow": {
+      "supported": true
+    }
+  },
   "activationEvents": [
-    "*"
+    "onLanguage"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -26,7 +31,7 @@
         "spaceCamel.separator": {
           "type": "string",
           "default": " ",
-          "description": "The string to use for separating words."
+          "description": "%space-camel.separator.description%"
         }
       }
     }
@@ -43,7 +48,7 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "^22",
-    "@types/vscode": "^1.104.0",
+    "@types/vscode": "^1.90.0",
     "@types/vscode-webview": "^1.57.5",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",

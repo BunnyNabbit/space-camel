@@ -51,7 +51,7 @@ class SpaceCamel {
 		this.spaceDecorationType = decorationType
 		return decorationType
 	}
-	/** @todo Yet to be documented. */
+	/** Updates editor decorations (the virtual spaces) for the focused editor window. */
 	updateDecorations() {
 		if (!this.activeEditor) return
 		const text = this.activeEditor.document.getText()
@@ -65,7 +65,7 @@ class SpaceCamel {
 		}
 		this.activeEditor.setDecorations(this.spaceDecorationType, spaces)
 	}
-	/** @todo Yet to be documented. */
+	/** Throttled call to {@link updateDecorations}. I may be called as many times, only finally calling {@link updateDecorations} after I haven't been called for 500 milliseconds. Or if {@link throttle} is false, calls {@link updateDecorations} right away, clearing {@link refreshDelayTimeout}.*/
 	triggerUpdateDecorations(throttle = false) {
 		if (this.refreshDelayTimeout) {
 			clearTimeout(this.refreshDelayTimeout)

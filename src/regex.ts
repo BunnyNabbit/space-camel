@@ -26,3 +26,9 @@ const suffixGuard = raw`(?=${identifier}*\b)`
  * 2. [U][U]per
  */
 export const regularExpression = new RegExp(raw`${skipUnicodePrefix}${skipHexPrefix}${skipNumberOnlyPrefix}${skipBase64Prefix}${skipShaPrefix}(?:${lU}|${UUl})${suffixGuard}`, "g")
+
+// Log the resolved regular expression when this file is executed directly.
+// @ts-ignore - It does exist in VS Code. I guess it's all of Node which is available? Might want to check tsconfig...
+if (process?.argv[1]?.endsWith("regex.ts")) {
+	console.log(regularExpression)
+}
