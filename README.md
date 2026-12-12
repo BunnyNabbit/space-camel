@@ -1,6 +1,6 @@
 # _space Camel_
 
-<a href="https://translate.codeberg.org/engage/space-camel/"><img src="https://translate.codeberg.org/widget/space-camel/svg-badge.svg" alt="Translation status badge"></a>
+[![Translation status badge](https://translate.codeberg.org/widget/space-camel/status-badge.png)](https://translate.codeberg.org/engage/space-camel/)
 
 Adds virtual spaces to camelCase / PascalCase, making them appear as camel Case / Pascal Case.
 
