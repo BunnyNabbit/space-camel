@@ -11,6 +11,9 @@
     "type": "git",
     "url": "git+https://codeberg.org/BunnyNabbit/space-camel.git"
   },
+  "bugs": {
+    "url": "https://codeberg.org/BunnyNabbit/space-camel/issues"
+  },
   "license": "MIT",
   "categories": [
     "Other"
