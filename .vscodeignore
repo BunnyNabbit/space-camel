@@ -11,3 +11,4 @@ vsc-extension-quickstart.md
 **/.vscode-test.*
 pnpm-lock.yaml
 AGENTS.md
+**/*.test.js
