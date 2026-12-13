@@ -39,7 +39,7 @@
       }
     }
   },
-  "icon": "./media/spaceCamel.webp",
+  "icon": "./media/spaceCamel.png",
   "scripts": {
     "vscode:prepublish": "pnpm run compile",
     "compile": "tsc -p ./",
